@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pizza Go</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Epilogue:ital,wght@0,700;0,800;1,900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#8f000d",
+                        "inverse-primary": "#ffb4ac",
+                        "tertiary-fixed-dim": "#a4d393",
+                        "secondary-container": "#f4ddb2",
+                        "surface-container-highest": "#e4e2e1",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-primary-fixed": "#410003",
+                        "background": "#fbf9f8",
+                        "on-tertiary-fixed": "#022100",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#f7e0b5",
+                        "secondary-fixed-dim": "#dac49b",
+                        "surface-container-high": "#eae8e7",
+                        "surface": "#fbf9f8",
+                        "on-primary-fixed-variant": "#92030f",
+                        "outline-variant": "#e2beba",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed-variant": "#544525",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#8e706d",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#5a403e",
+                        "on-surface": "#1b1c1c",
+                        "surface-tint": "#b52424",
+                        "tertiary-fixed": "#c0f0ad",
+                        "on-tertiary-fixed-variant": "#28501e",
+                        "on-secondary-container": "#71613e",
+                        "inverse-surface": "#303030",
+                        "surface-variant": "#e4e2e1",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1b1c1c",
+                        "surface-dim": "#dcd9d9",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#251a01",
+                        "surface-container": "#f0eded",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fbf9f8",
+                        "primary-container": "#b22222",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "on-primary-container": "#ffc8c2",
+                        "tertiary-container": "#3d6631",
+                        "on-tertiary-container": "#b3e2a0",
+                        "secondary": "#6d5c3a",
+                        "tertiary": "#264e1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Epilogue"],
+                        "button": ["Be Vietnam Pro"],
+                        "h2": ["Epilogue"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "h1": ["Epilogue"],
+                        "label-sm": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "button": ["16px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "h2": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h1": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-stone-50/95 dark:bg-zinc-950/95 backdrop-blur-md font-['Epilogue'] tracking-tight docked full-width top-0 z-50 sticky border-b border-stone-200 dark:border-zinc-800 shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black text-red-700 dark:text-red-600 uppercase italic">
+                Pizza Go
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<!-- Active Item: Home -->
+<a class="text-red-700 dark:text-red-500 font-bold border-b-2 border-red-700 dark:border-red-500 pb-1 hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg transition-all px-2 pt-1" href="../homepage_batam_wood_fired_pizza/code.html">Home</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-red-600 dark:hover:text-red-400 transition-colors hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg px-2 pt-1 pb-1" href="../menu_batam_wood_fired_pizza/code.html">Menu</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-red-600 dark:hover:text-red-400 transition-colors hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg px-2 pt-1 pb-1" href="../pizza_builder_create_your_own/code.html">Pizza Builder</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-red-600 dark:hover:text-red-400 transition-colors hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg px-2 pt-1 pb-1" href="../track_your_pizza_batam_wood_fired_pizza/code.html">Track Order</a>
+</nav>
+<div class="flex items-center gap-4 text-red-700 dark:text-red-500">
+<a href="code_id.html" class="flex items-center gap-1 font-button text-button hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg px-2 py-1 transition-all">
+    <span class="material-symbols-outlined text-[20px]">language</span> ID
+</a>
+<button aria-label="Search" class="hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button aria-label="Cart" class="hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-full p-2 transition-all flex items-center justify-center relative" onclick="window.location.href='../checkout_batam_wood_fired_pizza/code.html'">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button aria-label="Menu" class="md:hidden hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-full p-2 transition-all flex items-center justify-center" onclick="document.getElementById('mobile-menu').classList.toggle('hidden'); document.getElementById('mobile-menu').classList.toggle('flex');">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu Dropdown -->
+<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-stone-50 dark:bg-zinc-950 border-b border-stone-200 dark:border-zinc-800 shadow-lg flex-col p-4 gap-4 z-50">
+<a class="text-red-700 dark:text-red-500 font-bold hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg transition-all px-4 py-3" href="../homepage_batam_wood_fired_pizza/code.html">Home</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-red-600 dark:hover:text-red-400 hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg px-4 py-3" href="../menu_batam_wood_fired_pizza/code.html">Menu</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-red-600 dark:hover:text-red-400 hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg px-4 py-3" href="../pizza_builder_create_your_own/code.html">Pizza Builder</a>
+<a class="text-zinc-600 dark:text-zinc-400 font-medium hover:text-red-600 dark:hover:text-red-400 hover:bg-stone-100 dark:hover:bg-zinc-900 rounded-lg px-4 py-3" href="../track_your_pizza_batam_wood_fired_pizza/code.html">Track Order</a>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative w-full h-[819px] min-h-[600px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 w-full h-full bg-surface-container-highest">
+<!-- Note: In a real environment this would be an actual image, using a div with bg-image here to apply the data-alt properly as requested for generated images -->
+<div class="w-full h-full bg-cover bg-center" data-alt="A high-quality, professional food photography shot of a perfectly charred Neapolitan-style pizza emerging from a glowing, fiery wood-fired oven. The pizza features bubbling mozzarella, deep red tomato sauce, and fresh basil leaves. The lighting is dramatic, highlighting the earthy textures of the crust and the warm, inviting red and orange hues of the fire in the background. The overall aesthetic is rustic yet highly appetizing, utilizing a color palette rich in deep charcoal, vibrant wood-fired red, and natural dough beige tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApErss5GxsUsBHxXRaRFwBA3SGivboP8V5876OjVIq2vViB_sB_EXKN83J8ctWw-Q0fvrcVJ8UU3w3F2dS8hEQsz9SFiAroGadSCM6tpXwImN_g0eSDIYmNagqVZzxfPG1AulPDdo76gysy-lmLbzyF8lBNF7nUCnL9KpWoSFu4cOVHtNLehs8GpPf_tAXCJVXdtYsH3SjfQzt6Z1AN5UZr9hZyI9z7UNQqUip_0UUE_FzAP7Xbil60_AHtkPuOBI3O_QIXChEpMk');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/50 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-gutter max-w-3xl mx-auto flex flex-col items-center">
+<span class="font-label-sm text-label-sm text-secondary-container uppercase tracking-widest mb-sm">Handcrafted Daily in Batam</span>
+<h1 class="font-h1 text-h1 text-on-primary mb-md drop-shadow-lg">
+                    The Art of <br/> Wood-Fired Perfection
+                </h1>
+<p class="font-body-lg text-body-lg text-surface-container-low mb-lg max-w-xl mx-auto">
+                    Experience the true taste of artisanal pizza, baked at 800°F. Combining Italian tradition with the finest local ingredients.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary text-on-primary font-button text-button px-8 py-4 rounded-lg shadow-[0_4px_14px_0_rgba(143,0,13,0.39)] border-b-2 border-[#660009] hover:translate-y-[1px] hover:border-b hover:shadow-sm active:translate-y-[2px] active:border-b-0 transition-all flex items-center gap-2" onclick="window.location.href='../pizza_builder_create_your_own/code.html'">
+<span class="material-symbols-outlined text-[20px]">local_pizza</span>
+                        Order Now
+                    </button>
+<button class="bg-surface-container-lowest text-on-surface font-button text-button px-8 py-4 rounded-lg border border-surface-variant shadow-sm hover:bg-surface-container-low transition-colors" onclick="window.location.href='../menu_batam_wood_fired_pizza/code.html'">
+                        View Menu
+                    </button>
+</div>
+</div>
+</section>
+<!-- Local Batam Specials (Bento Layout) -->
+<section class="max-w-container-max mx-auto px-gutter py-xl">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface mb-xs">Local Batam Specials</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Unique flavors inspired by our home island.</p>
+</div>
+<a class="font-button text-button text-primary hover:underline hidden md:flex items-center gap-1" href="../menu_batam_wood_fired_pizza/code.html">
+                    See All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md auto-rows-[300px]">
+<!-- Large Feature Item -->
+<article class="md:col-span-8 bg-surface-container-lowest rounded-xl border border-surface-variant overflow-hidden shadow-sm group cursor-pointer relative">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A close-up, appetizing shot of a unique signature pizza topped with spicy local Batam sambal, fresh grilled seafood, and melted cheese, resting on a textured wooden serving board. The lighting is warm and directional, emphasizing the glistening textures of the toppings and the perfectly blistered crust. The scene incorporates subtle rustic props like a dusting of flour and a sprig of fresh basil. The color palette emphasizes the bold red of the sambal against the golden beige of the dough." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgFUe6xM_RXP6l8OOBaJsMno610N3S4LAS_LHDZEJ8XlVCF4yy81PixonDwIi5Ff8TQ-hrvITupnHAa_lTMln3qZXTpGj3a-3V6XZDV0SCqyKLXsUKjB-aU2NpK4Icl9ATW0HJK_uLu3y0T4nN8UEjgRVFckVhCdP8S_Wwl62JiPGB7JJSaKsa-OWF3FzohRl5-npWFdr8fTph-Q0v3ZwsI3HkPZOeX4fJBLGtZbk-RxjoH7nBXWiCPfYhgOGDWXq2DVVhrQuaH6g');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-6 flex justify-between items-end">
+<div class="text-on-primary">
+<span class="inline-block bg-primary text-on-primary font-label-sm text-[12px] px-2 py-1 rounded mb-2 font-bold uppercase tracking-wide">Signature</span>
+<h3 class="font-h3 text-h3 mb-1">Spicy Sambal Seafood</h3>
+<p class="font-body-md text-body-md text-surface-container-high opacity-90 max-w-md">Fresh local catch, signature wood-fired crust, and our house-made spicy sambal sauce.</p>
+</div>
+<div class="bg-surface-container-lowest text-on-surface font-button text-button px-4 py-2 rounded-lg shadow-sm">
+                            Rp 125.000
+                        </div>
+</div>
+</article>
+<!-- Smaller Item 1 -->
+<article class="md:col-span-4 bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm flex flex-col overflow-hidden group cursor-pointer">
+<div class="h-3/5 bg-surface-container-highest w-full relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A top-down view of a classic Margherita pizza on a light beige flour-dusted surface. The pizza features vibrant red tomato sauce, creamy white mozzarella pools, and bright green basil leaves. The lighting is bright and even, highlighting the fresh ingredients and the slightly charred crust edges. The visual style is clean, modern, and highly appetizing, fitting a premium pizzeria aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoMKFNPROThGlf9gGx6Jz5B1xSeAKSOL54ACSacfNJmGYyxqY5up7jClCQUb3AWCiYZarNHbiG3TwzOuTEH5FiWbun3byTAryDmDT6xDeAI6z_5_s1HBa04gUvj6fAl1O9JXTFvRBL8jVz2XGv4_Wp-RzuY9AG1UoiCVT6JkXl6n19UrW5fmKuFDHoJoUU2neKZiKy4f12_k60CCkB0pJ6SbYHF3qHkqaO_fTL7LcHWmZlOqlOacd8fzyd_KObwEG7QOS8QQKyfRk');"></div>
+</div>
+<div class="h-2/5 p-4 flex flex-col justify-between bg-surface-container-lowest relative z-10">
+<div>
+<h3 class="font-h3 text-[20px] text-on-surface leading-tight mb-1">Batam Margherita</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant line-clamp-2">Local basil, fresh mozzarella, San Marzano tomatoes.</p>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-button text-button text-primary">Rp 85.000</span>
+<button class="bg-surface-container p-2 rounded-full text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+
+<footer class="bg-[#2a0808] text-white w-full pt-16 pb-8 mt-auto relative overflow-hidden border-t-4 border-primary">
+<div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23f4ddb2\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div class="md:col-span-2">
+            <h3 class="text-3xl font-black text-white uppercase italic tracking-tight font-['Epilogue'] mb-4">Pizza Go</h3>
+            <p class="text-white/90 font-body-md text-body-md max-w-md leading-relaxed mb-6">Experience the true taste of artisanal pizza, hand-stretched and baked at 800°F in our traditional wood-fired oven.</p>
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-[#410003] text-white flex items-center justify-center hover:bg-primary transition-colors duration-300"><span class="material-symbols-outlined text-[20px]">local_fire_department</span></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-[#410003] text-white flex items-center justify-center hover:bg-primary transition-colors duration-300"><span class="material-symbols-outlined text-[20px]">restaurant</span></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-[#410003] text-white flex items-center justify-center hover:bg-primary transition-colors duration-300"><span class="material-symbols-outlined text-[20px]">location_on</span></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="text-white font-h3 text-[18px] mb-6 border-b border-[#410003] pb-2 inline-block">Explore</h4>
+            <ul class="space-y-3 font-body-md text-body-md">
+                <li><a href="../homepage_batam_wood_fired_pizza/code.html" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="material-symbols-outlined text-[16px] text-primary group-hover:translate-x-1 transition-transform">arrow_right</span> Home</a></li>
+                <li><a href="../menu_batam_wood_fired_pizza/code.html" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="material-symbols-outlined text-[16px] text-primary group-hover:translate-x-1 transition-transform">arrow_right</span> Menu</a></li>
+                <li><a href="../pizza_builder_create_your_own/code.html" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="material-symbols-outlined text-[16px] text-primary group-hover:translate-x-1 transition-transform">arrow_right</span> Pizza Builder</a></li>
+                <li><a href="../track_your_pizza_batam_wood_fired_pizza/code.html" class="hover:text-white transition-colors flex items-center gap-2 group"><span class="material-symbols-outlined text-[16px] text-primary group-hover:translate-x-1 transition-transform">arrow_right</span> Track Order</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-white font-h3 text-[18px] mb-6 border-b border-[#410003] pb-2 inline-block">Contact</h4>
+            <ul class="space-y-4 font-body-md text-body-md text-white/90">
+                <li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">map</span> <span>Jl. Engku Putri No.1<br>Batam Centre, Batam</span></li>
+                <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[20px]">call</span> <span>+62 812-3456-7890</span></li>
+                <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[20px]">schedule</span> <span>Daily: 11:00 AM - 10:00 PM</span></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pt-8 border-t border-[#410003] flex flex-col md:flex-row justify-between items-center gap-4 font-body-md text-[14px] text-white/90">
+        <p>© 2024 Pizza Go. Handcrafted in Indonesia.</p>
+        <div class="flex gap-6">
+            <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+    </div>
+</div>
+</footer>
+
+</body></html>
